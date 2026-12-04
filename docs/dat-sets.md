@@ -15,6 +15,22 @@ Four groups make the DATs. Each system has one best choice:
 
 **Status** in the tables below means: **Retired** = no new commercial games, so the DAT only changes for finds, re-dumps and renames (plus some homebrew). **Winding down** = a few new games still come out. Everything that isn't marked is retired.
 
+## Where to download (checked 2026-12-04)
+
+No-Intro and Redump have no numbered releases: their DATs are rebuilt every day and each download carries that day's date in its file name. The newest DAT is simply the one you download today.
+
+| Source | Latest on 2026-12-04 | Where | Notes |
+| --- | --- | --- | --- |
+| No-Intro | Daily pack, dated the day you download it | [DAT-o-MATIC, Daily](https://datomatic.no-intro.org/index.php?page=download&s=64&op=daily) | Accept the terms, then **Prepare** and **Download**. One zip with a dated DAT per system. |
+| Redump | Generated the day you download it | [redump.org/downloads](http://redump.org/downloads/) | One DAT per system. |
+| FinalBurn Neo | Matches your FinalBurn Neo core | [FBNeo `dats` folder](https://github.com/libretro/FBNeo/tree/master/dats) | Take the "Arcade only" and "Neo Geo only" DATs; update them with the core. |
+| MAME | 0.289 | [mamedev.org](https://www.mamedev.org/release.html) | Only if you play with MAME itself. The DAT is made by MAME (`mame -listxml`). |
+| TOSEC | TOSEC-v2025-03-13 | [tosecdev.org downloads](https://www.tosecdev.org/downloads) | Downloads showed a "DATs offline" error on 2026-12-04. |
+| Retool | v2.4.9 | [GitHub releases](https://github.com/unexpectedpanda/retool/releases) | Makes the 1G1R DATs. |
+| RomVault | 3.8.0 (2026-08-04) | [romvault.com](https://www.romvault.com/) | |
+
+A shared "complete set" is just the files that match one of these DATs, so its name carries the DAT's date (for example "No-Intro 2026-12-01"). RomVault checks any collection against today's DAT and shows what's missing or outdated.
+
 ## No-Intro (cartridges, handhelds, digital)
 
 | System | Folder | Notes |
