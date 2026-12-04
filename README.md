@@ -66,6 +66,7 @@ New ROMs never go straight into the library: they are checked first on one compu
 ## Other guides
 
 - [Humble Bundle: download a whole bundle in one go](docs/humble-bundle.md) (Windows PC)
+- [Which DAT for which system](docs/dat-sets.md): No-Intro, Redump, arcade and TOSEC, up to PS4
 
 ## Decisions and open questions
 
