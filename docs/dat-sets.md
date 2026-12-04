@@ -17,29 +17,22 @@ Four groups make the DATs. Each system has one best choice:
 
 ## No-Intro (cartridges, handhelds, digital)
 
-### Up to the PS1 era
-
-| System | Folder |
-| --- | --- |
-| Atari 2600 / 5200 / 7800 | atari2600 / atari5200 / atari7800 |
-| Atari Lynx / Jaguar | atarilynx / atarijaguar |
-| ColecoVision, Intellivision, Vectrex, Odyssey² | colecovision, intellivision, vectrex, odyssey2 |
-| NES / Famicom | nes |
-| Famicom Disk System | fds |
-| SNES / Super Famicom (incl. Satellaview, Sufami Turbo) | snes |
-| Virtual Boy | virtualboy |
-| Game Boy / Game Boy Color / Game Boy Advance | gb / gbc / gba |
-| SG-1000, Master System, Game Gear | sg-1000, mastersystem, gamegear |
-| Mega Drive / Genesis, 32X | megadrive, sega32x |
-| PC Engine / TurboGrafx-16, SuperGrafx | pcengine, supergrafx |
-| Neo Geo Pocket / Color | ngp / ngpc |
-| WonderSwan / Color | wonderswan / wonderswancolor |
-| MSX / MSX2 | msx / msx2 |
-
-### After the PS1 era
-
 | System | Folder | Notes |
 | --- | --- | --- |
+| Atari 2600 / 5200 / 7800 | atari2600 / atari5200 / atari7800 | |
+| Atari Lynx / Jaguar | atarilynx / atarijaguar | |
+| ColecoVision, Intellivision, Vectrex, Odyssey² | colecovision, intellivision, vectrex, odyssey2 | |
+| NES / Famicom | nes | |
+| Famicom Disk System | fds | |
+| SNES / Super Famicom (incl. Satellaview, Sufami Turbo) | snes | |
+| Virtual Boy | virtualboy | |
+| Game Boy / Game Boy Color / Game Boy Advance | gb / gbc / gba | |
+| SG-1000, Master System, Game Gear | sg-1000, mastersystem, gamegear | |
+| Mega Drive / Genesis, 32X | megadrive, sega32x | |
+| PC Engine / TurboGrafx-16, SuperGrafx | pcengine, supergrafx | |
+| Neo Geo Pocket / Color | ngp / ngpc | |
+| WonderSwan / Color | wonderswan / wonderswancolor | |
+| MSX / MSX2 | msx / msx2 | |
 | Nintendo 64, 64DD | n64, n64dd | Use the Big-Endian (.z64) DAT. |
 | Nintendo DS | nds | Cartridge DAT. |
 | Nintendo 3DS | n3ds | Cartridge DAT, decrypted version (the format emulators read). |
