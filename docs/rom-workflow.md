@@ -35,6 +35,8 @@ If the library lives on a NAS, `ROMs` and `ToSort` are folders on the share; Rom
     | Arcade | The MAME or FinalBurn Neo DAT for the exact emulator version you play with |
     | Older home computers | TOSEC |
 
+    For the exact DAT per system, up to PS4, see [Which DAT for which system](dat-sets.md).
+
 4. Put each DAT in `DatRoot`, one subfolder per system named like the library folder (for example `DatRoot\snes`), so each DAT lines up with `ROMs\snes`. Click **Update DATs**.
 
 ## 2. Add a new system
