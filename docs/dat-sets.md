@@ -1,6 +1,8 @@
 # Which DAT for which system
 
-A DAT is the checklist RomVault uses: every known good file for one system, with its name and checksum. Pick one DAT per system from the list below, put it in `DatRoot\<folder>` (see the [ROM workflow](rom-workflow.md)), and you're done.
+A DAT is the checklist RomVault uses: every known good file for one system, with its name and checksum. Pick **one DAT per system** from the lists below, turn it into a one-game-per-title DAT with Retool (see [One game per title](#one-game-per-title-1g1r)), and put it in `DatRoot\<folder>` (see the [ROM workflow](rom-workflow.md)).
+
+Only one DAT per folder: when two DATs share a `DatRoot` folder, RomVault puts each one's games in its own subfolder, which breaks the flat folder rule in the README.
 
 Four groups make the DATs. Each system has one best choice:
 
@@ -39,15 +41,16 @@ Four groups make the DATs. Each system has one best choice:
 | System | Folder | Notes |
 | --- | --- | --- |
 | Nintendo 64, 64DD | n64, n64dd | Use the Big-Endian (.z64) DAT. |
-| Nintendo DS, DSi | nds | Cartridge DAT. DSiWare is a separate digital DAT. |
-| Nintendo 3DS | n3ds | Pick the decrypted DAT, which is the format emulators read. eShop games are a separate digital DAT. |
-| Wii (WiiWare, Virtual Console) | wii | Digital only. Discs are in Redump. |
-| Wii U (eShop, updates, DLC) | wiiu | Digital only. Discs are in Redump. |
-| PSP (PlayStation Store) | psp | Digital only. UMD discs are in Redump. |
-| PS3 (PlayStation Store) | ps3 | Digital only. Discs are in Redump. |
-| PS Vita (cartridges and Store) | psvita | Vita cartridges and Store games are both No-Intro. |
-| Xbox 360 (Xbox Live Arcade) | xbox360 | Digital only. Discs are in Redump. |
+| Nintendo DS | nds | Cartridge DAT. |
+| Nintendo 3DS | n3ds | Cartridge DAT, decrypted version (the format emulators read). |
+| PS Vita | psvita | Cartridge DAT. |
 | N-Gage, Pokémon Mini | ngage, pokemini | |
+
+### Store games (digital): skip for now
+
+No-Intro also has DATs for games that were only sold online: DSiWare, 3DS eShop, WiiWare, Wii U eShop, PlayStation Store (PSP, PS3, Vita) and Xbox Live Arcade. Wii, Wii U, PSP, PS3 and Xbox 360 had both discs and store games, so for these systems there are **two DATs**: Redump for the discs, No-Intro for the store games. They don't overlap; each lists different games.
+
+Use only the Redump (disc) DAT for these systems. Store games need their own folders and install steps in each emulator, so leave them out until you actually want one.
 
 ## Redump (discs)
 
@@ -67,10 +70,10 @@ Four groups make the DATs. Each system has one best choice:
 | PlayStation 2 | ps2 | |
 | GameCube | gc | |
 | Xbox | xbox | |
-| PSP (UMD) | psp | Merge with the No-Intro Store DAT in the same folder only if you want both. |
+| PSP (UMD) | psp | |
 | Wii | wii | |
 | Xbox 360 | xbox360 | |
-| PlayStation 3 | ps3 | Emulators need the disc keys too, from the same Redump entry. |
+| PlayStation 3 | ps3 | RPCS3 also needs each disc's key, listed with the same Redump entry. |
 | Wii U | wiiu | Disc images need the matching keys to play. |
 | PlayStation 4 | ps4 | **Winding down.** Redump's set is partial and still growing. Most PS4 games also need updates from the Store, which no DAT here covers. Emulation (shadPS4) is still early. |
 | Xbox One | n/a | **Winding down.** Few dumps and no usable emulator. Skip it. |
@@ -92,13 +95,24 @@ Use TOSEC only for computers like the Amiga, Commodore 64, ZX Spectrum, Amstrad 
 
 ## One game per title (1G1R)
 
-A full No-Intro or Redump DAT lists every region, revision, beta and demo. To get one copy of each game, run the DAT through [Retool](https://unexpectedpanda.github.io/retool/), choose your region order (for example Europe, then USA, then Japan), and load the DAT it makes into RomVault in place of the full one. A 1G1R folder is easier to browse in ES-DE and LaunchBox, but it's a filter: it's never more complete than the full DAT.
+A full No-Intro DAT lists every region, revision, prototype, beta and demo: Super Mario Bros. alone has more than ten entries. That's right for an archive, but in ES-DE it means ten lines per game, and RomVault's red "missing" list fills up with betas you'll never look for.
+
+**Retool** fixes this. It reads a No-Intro or Redump DAT and writes a new one with one entry per game, picked by your region order. The result is still made only of verified No-Intro and Redump files; it just leaves out the extra versions.
+
+1. Download [Retool](https://unexpectedpanda.github.io/retool/) (Windows, free).
+2. Set the region order once, for example Europe, USA, World, Japan. Leave out betas, prototypes, demos and pirate releases. Keep unlicensed and aftermarket games if you want the new homebrew carts.
+3. Give it the downloaded DATs, and put the DATs it writes into `DatRoot\<folder>` in place of the originals.
+4. In RomVault, **Update DATs**, then **Scan ROMs**, **Find Fixes**, **Fix ROMs**. Files that are no longer in the DAT (other regions, betas) move to `ToSort`.
+
+Japan-only games still appear, because Retool only drops a version when another region has the same game.
+
+Arcade sets are already one entry per game, and TOSEC isn't supported by Retool, so this step is for No-Intro and Redump only.
 
 ## RomVault notes
 
 - RomVault reads No-Intro, Redump, TOSEC, MAME and FinalBurn Neo DATs as they are.
 - NES, Famicom Disk System, Atari 7800 and Lynx files may or may not carry a header. No-Intro checks them without it, and RomVault detects these headers on its own, so either kind matches.
-- Disc games: check the .bin/.cue (or .iso, .gdi) against the Redump DAT first, then convert to .chd. After the conversion RomVault no longer checks them against Redump.
+- Disc games are covered in the [ROM workflow](rom-workflow.md#disc-games-check-then-compress): Redump lists .bin/.cue files, and RomVault would treat a .chd made from them as an unknown file.
 - 3DS, Wii U and PS3 come in encrypted and decrypted forms with different checksums. Use the DAT that matches the files you keep.
 
 ## Why these DATs still change
